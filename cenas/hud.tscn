@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fundo"]
+bg_color = Color(1, 1, 1, 0.15)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Ajuda" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 10.0
+theme_override_font_sizes/font_size = 8
+text = "Sobreviva até o tempo acabar!   WASD/Setas: mover   Shift: correr (faz barulho)   F1: debug   R: reiniciar"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 21.0
+theme_override_font_sizes/font_size = 8
+
+[node name="Tempo" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 28.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "60"
+horizontal_alignment = 2
+
+[node name="Mensagem" type="Label" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaTexto" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -26.0
+offset_right = 80.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Stamina"
+
+[node name="Stamina" type="ProgressBar" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -15.0
+offset_right = 92.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_fundo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_barra")
+value = 100.0
+show_percentage = false

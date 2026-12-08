@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://doyv6mhlvm2xx"]
+
+[ext_resource type="Script" uid="uid://c1mfku8is6muw" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://cenas/personagem.tscn" id="2_personagem"]
+[ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="3_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(480, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(8, 270)
+
+[node name="Main" type="Node2D" unique_id=1055965154 node_paths=PackedStringArray("personagem", "hordas", "hud")]
+script = ExtResource("1_main")
+personagem = NodePath("Personagem")
+hordas = NodePath("Hordas")
+hud = NodePath("Hud")
+
+[node name="Chao" type="ColorRect" parent="." unique_id=1057869303]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0, 0, 0, 1)
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=1814623595]
+
+[node name="Cima" type="CollisionShape2D" parent="Paredes" unique_id=1282496667]
+position = Vector2(240, 4)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Baixo" type="CollisionShape2D" parent="Paredes" unique_id=603831075]
+position = Vector2(240, 266)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes" unique_id=91342806]
+position = Vector2(4, 135)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes" unique_id=284433476]
+position = Vector2(476, 135)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Borda" type="ReferenceRect" parent="Paredes" unique_id=25644779]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 476.0
+offset_bottom = 266.0
+border_color = Color(1, 1, 1, 1)
+border_width = 8.0
+editor_only = false
+
+[node name="Hordas" type="Node2D" parent="." unique_id=1271252229]
+
+[node name="Personagem" parent="." unique_id=1078217872 instance=ExtResource("2_personagem")]
+position = Vector2(240, 135)
+
+[node name="Hud" parent="." unique_id=1402749179 instance=ExtResource("3_hud")]

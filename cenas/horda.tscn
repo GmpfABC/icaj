@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmailrmfnchg"]
+
+[ext_resource type="Script" uid="uid://cd2gh5f3byvlb" path="res://scripts/horda.gd" id="1_script"]
+
+[node name="Horda" type="Node2D" unique_id=415303814]
+script = ExtResource("1_script")
